@@ -1,6 +1,12 @@
 # 10 Seconds
 
-Web untuk remaja yang mengalami atau melihat bullying. Tersedia dalam bahasa Inggris (bawaan) dan Bahasa Indonesia, dengan tombol EN/ID di bagian atas halaman.
+Web untuk remaja yang mengalami atau melihat bullying. Tersedia dalam **6 bahasa**: English, Bahasa Indonesia, 中文 (Mandarin), Bahasa Melayu, தமிழ் (Tamil), dan Español. Bahasa dipilih lewat menu bola dunia di bagian atas halaman.
+
+- Saat pertama dibuka, web memakai bahasa browser pengguna kalau termasuk 6 bahasa itu. Kalau tidak, web memakai English.
+- Kamu bisa membagikan link langsung ke satu bahasa, misalnya `https://alamat-webmu.vercel.app/?lang=zh` (kode: `en`, `id`, `zh`, `ms`, `ta`, `es`).
+- Teman Cerita otomatis menjawab dalam bahasa yang dipilih, atau dalam bahasa yang dipakai pengguna saat menulis.
+- Deteksi kata krisis (misalnya ingin bunuh diri) bekerja dalam keenam bahasa.
+- Terjemahan Mandarin, Melayu, Tamil, dan Spanyol dibuat dengan bantuan AI. Sebaiknya diperiksa oleh penutur asli, terutama bagian darurat dan krisis.
 
 Web ini **berjalan sendiri** setelah di-hosting. Semua halaman, slide Belajar, catatan, Lingkaran Aman, Bantuan 10 Detik, tombol keluar cepat, dan nomor darurat langsung bisa dipakai tanpa pengaturan apa pun. Hanya fitur AI (Teman Cerita, Latihan Bicara, Simulator, saran khusus) yang butuh **kunci API**. Tanpa kunci, fitur-fitur itu berjalan dalam **mode demo** dengan jawaban contoh, dan di footer tertulis "Demo mode: AI not connected".
 
@@ -119,9 +125,19 @@ Semua isi ada di `index.html`, bagian `<script>`. Setiap teks ditulis dua bahasa
 | Nomor darurat | `CONTACTS` |
 | Slide Belajar dan daftar sumber | `SLIDES`, `REFS` |
 | Halaman Tentang aku | `renderAbout` |
-| Kata pemicu krisis | `CRISIS`, `SERIOUS` |
+| Kata pemicu krisis (6 bahasa) | `CRISIS`, `SERIOUS`, dan `CRISIS.push(...)` |
+| Pesan untuk korban | `MSG_STYLES` |
+| Pusat pengetahuan | `TOPICS` |
+| Halaman Privasi dan keamanan | `v-privasi` (HTML) dan `renderPrivacy` |
+| Nomor darurat per negara (Indonesia, Singapura, Malaysia, negara lain) | `CONTACTS` |
 
 Teks yang tetap di halaman (judul, tombol) ditulis dalam bahasa Indonesia di HTML, dan terjemahan Inggrisnya ada di `EN_STATIC`.
+
+Terjemahan 4 bahasa lainnya ada di blok `<script type="application/json" id="i18n">` di awal `index.html`. Isinya:
+- `s`: teks tetap, dengan kunci seperti `k12`.
+- `t`: teks dari kode, dengan kunci berupa kalimat bahasa Inggris aslinya.
+
+Kalau kamu mengubah kalimat bahasa Inggris di kode, ubah juga kuncinya di blok ini. Kalau tidak, bahasa lain akan menampilkan versi Inggris untuk kalimat itu.
 
 ## Privasi
 
