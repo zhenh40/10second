@@ -83,6 +83,15 @@ Kalau kunci baru ditambahkan setelah deploy, buka **Deployments**, pilih deploy 
 
 Hosting statis biasa (GitHub Pages, hosting cPanel) juga bisa menampilkan web ini, tapi tidak bisa menjalankan fungsi server. Di sana AI akan selalu dalam mode demo.
 
+### Kalau web sudah ada di GitHub Pages
+
+GitHub Pages hanya menyajikan file. Folder `api/` tidak dijalankan di sana, jadi Teman Cerita, Latihan Bicara, dan Simulator memakai mode demo. Supaya AI menyala:
+
+1. Ganti semua file di repositori dengan isi zip terbaru (termasuk folder `api/` dan `netlify/`).
+2. Buka vercel.com, **Add New → Project**, lalu pilih repositori yang sama.
+3. Isi `CLOUDFLARE_ACCOUNT_ID` dan `CLOUDFLARE_API_TOKEN` di **Environment Variables**, lalu **Deploy**.
+4. Bagikan alamat dari Vercel (misalnya `10second.vercel.app`) sebagai link demo. GitHub Pages boleh tetap menyala, tetapi di sana AI tetap mode demo.
+
 ## Pengaturan tambahan (opsional)
 
 | Variabel | Isi | Kegunaan |
@@ -99,7 +108,16 @@ Hosting statis biasa (GitHub Pages, hosting cPanel) juga bisa menampilkan web in
 | Footer "AI connected", tapi chat menjawab "AI can't be reached" | Kunci atau token salah, Account ID salah, atau saldo Claude habis. Pesan kesalahan lengkapnya ada di Vercel, menu **Logs**. |
 | Chat menulis "Today's free AI quota has run out" | Kuota gratis Cloudflare hari itu habis. Kuota diisi ulang pukul 08.00 WITA, dan fitur lain tetap bisa dipakai. |
 | Chat kadang lambat | Model sedang sibuk. Server otomatis mencoba model cadangan. |
-| Tombol keluar membuka halaman matematika | Memang begitu. Itu halaman pengalih supaya orang lain tidak tahu apa yang sedang dibuka. |
+| Tombol keluar membuka halaman matematika | Memang begitu. Itu halaman pengalih supaya orang lain tidak tahu apa yang sedang dibuka. Isinya baru dibuat saat tombol keluar ditekan, jadi tidak muncul di bawah halaman. |
+
+## Animasi dan scroll halus
+
+Scroll halus, header yang bersembunyi saat scroll ke bawah, dan animasi pembuka memakai GSAP (ScrollSmoother dan ScrollTrigger). Pustakanya sudah ditanam di dalam `index.html`, jadi tidak perlu internet tambahan. GSAP gratis dipakai di bawah lisensi standarnya (gsap.com/standard-license).
+
+- Animasi pembuka hanya muncul sekali per kunjungan, dan langsung dipercepat kalau layar diklik, disentuh, digulir, atau tombol ditekan.
+- Bar biru tipis berisi tombol **Keluar dari halaman** tidak ikut bersembunyi, supaya selalu bisa ditekan.
+- Kalau perangkat diatur untuk mengurangi gerakan (*reduce motion*), semua animasi dan scroll halus mati otomatis.
+- Pengaturan kehalusan ada di `ScrollSmoother.create`, angka `smooth` (detik). Makin besar makin "melayang".
 
 ## Pengaman untuk pengguna di bawah umur
 
@@ -124,6 +142,8 @@ Semua isi ada di `index.html`, bagian `<script>`. Setiap teks ditulis dua bahasa
 | Kartu edukasi di chat | `CARDS` |
 | Nomor darurat | `CONTACTS` |
 | Slide Belajar dan daftar sumber | `SLIDES`, `REFS` |
+| Warna, huruf, dan gaya tampilan | `<style id="ds">`, bagian `:root` (misalnya `--coral`, `--teal`, `--navy`) |
+| Isi Bantuan Cepat (tombol "Butuh bantuan?") | `id="qh"` |
 | Halaman Tentang aku | `renderAbout` |
 | Kata pemicu krisis (6 bahasa) | `CRISIS`, `SERIOUS`, dan `CRISIS.push(...)` |
 | Pesan untuk korban | `MSG_STYLES` |
